@@ -28,15 +28,21 @@ class AutoRun:
         self.scale = 1.5
         self.start_time = 0
 
-    def enter(self):
+    def enter(self, e):
+        if self.boy.dir == 0:
+            if self.boy.face_dir == 0:
+                self.boy.face_dir = 1
+            self.boy.dir = self.boy.face_dir
+        else:
+            self.boy.face_dir = 1 if self.boy.dir > 0 else -1
+        self.start_time = get_time()
 
     def exit(self):
-
+        pass
     def do(self):
-
+        pass
     def draw(self):
-
-    pass
+        pass
 
 class Sleep:
 

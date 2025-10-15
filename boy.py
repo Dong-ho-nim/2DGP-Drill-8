@@ -37,8 +37,9 @@ class AutoRun:
             self.boy.face_dir = 1 if self.boy.dir > 0 else -1
         self.start_time = get_time()
 
-    def exit(self):
-        pass
+    def exit(self, e):
+        self.start_time = 0
+
     def do(self):
         pass
     def draw(self):

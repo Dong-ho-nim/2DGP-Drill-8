@@ -47,6 +47,7 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * self.speed
+
         half_w = 50 * self.scale
         left_limit, right_limit = half_w, 800 - half_w
         if self.boy.x < left_limit:

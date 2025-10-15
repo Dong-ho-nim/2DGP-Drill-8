@@ -1,5 +1,5 @@
 from pico2d import load_image, get_time
-from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
+from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT, SDLK_a
 
 from state_machine import StateMachine
 
@@ -41,7 +41,21 @@ class AutoRun:
         self.start_time = 0
 
     def do(self):
-        pass
+        self.boy.frame = (self.boy.frame + 1) % 8
+        self.boy.x += self.boy.dir * self.speed
+        half_w = 50 * self.scale
+        left_limit, right_limit = half_w, 800 - half_w
+        if self.boy.x < left_limit:
+            self.boy.x = left_limit
+            self.boy.dir = 1
+            self.boy.face_dir = 1
+        elif self.boy.x > right_limit:
+            self.boy.x = right_limit
+            self.boy.dir = -1
+            self.boy.face_dir = -1
+        if self.start_time and (get_time() - self.start_time > 5):
+            self.boy.state_machine.handle_state_event(('TIME_OUT', None))
+
     def draw(self):
         pass
 

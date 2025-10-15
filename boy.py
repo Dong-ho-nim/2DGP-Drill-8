@@ -21,6 +21,11 @@ def left_down(e):
 def left_up(e):
     return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_LEFT
 
+def a_down(e):
+    return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
+def a_up(e):
+    return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_a
+
 class AutoRun:
     def __init__(self, boy):
         self.boy = boy
@@ -40,7 +45,7 @@ class AutoRun:
     def exit(self, e):
         self.start_time = 0
 
-    def do(self, e):
+    def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * self.speed
         half_w = 50 * self.scale
@@ -144,11 +149,11 @@ class Boy:
         self.state_machine = StateMachine(
             self.SLEEP,
             {
-                self.SLEEP: {space_down: self.IDLE},
-                self.IDLE: {time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN,
-                            left_up: self.RUN},
-                self.RUN: {right_up: self.IDLE, left_up: self.IDLE, right_down: self.IDLE, left_down: self.IDLE},
-                self.AUTORUN: {time_out: self.IDLE, right_down: self.RUN, left_down: self.RUN}
+                self.SLEEP: {space_down: self.IDLE, a_up: self.SLEEP},
+                self.IDLE: {time_out: self.SLEEP, a_down: self.AUTORUN, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN,
+                            left_up: self.RUN, a_up: self.IDLE},
+                self.RUN: {right_up: self.IDLE, left_up: self.IDLE, right_down: self.IDLE, left_down: self.IDLE, a_up: self.RUN},
+                self.AUTORUN: {time_out: self.IDLE, right_down: self.RUN, left_down: self.RUN, a_up: self.AUTORUN}
 
             }
         )

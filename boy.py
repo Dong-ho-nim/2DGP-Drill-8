@@ -22,6 +22,15 @@ def left_up(e):
  return e[0] == 'INPUT' and e[1].type == SDL_KEYUP and e[1].key == SDLK_LEFT
 
 class AutoRun:
+    def __init__(self):
+
+    def enter(self):
+
+    def exit(self):
+
+    def do(self):
+
+    def draw(self):
 
     pass
 

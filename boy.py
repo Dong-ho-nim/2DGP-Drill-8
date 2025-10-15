@@ -40,7 +40,7 @@ class AutoRun:
     def exit(self, e):
         self.start_time = 0
 
-    def do(self):
+    def do(self, e):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * self.speed
         half_w = 50 * self.scale
@@ -57,7 +57,11 @@ class AutoRun:
             self.boy.state_machine.handle_state_event(('TIME_OUT', None))
 
     def draw(self):
-        pass
+        w = h = int(100 * self.scale)
+        if self.boy.face_dir == 1:
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y, w, h)
+        else:
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y, w, h)
 
 class Sleep:
 
